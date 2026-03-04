@@ -1,4 +1,4 @@
-import jdk.jfr.Description;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -48,15 +48,16 @@ public class BurgerTest {
     @Test
     @DisplayName("Проверка возврата стоимости бургера")
     public void getPriceSuccess() {
-                burger.setBuns(bun);
+        burger.setBuns(bun);
         burger.addIngredient(ingredient);
         float price = burger.getPrice();
         float expectedPrice = (bun.getPrice() * 2) + ingredient.getPrice();
         assertEquals(expectedPrice, price, "Полученная сумма не соответствует действительности");
     }
+
     @Test
     @DisplayName("Проверка рецепта")
-    public void getReceiptSuccess (){
+    public void getReceiptSuccess() {
         burger.setBuns(bun);
         burger.addIngredient(ingredient);
         String receipt = burger.getReceipt();
